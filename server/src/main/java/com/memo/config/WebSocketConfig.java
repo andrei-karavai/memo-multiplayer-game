@@ -2,6 +2,8 @@ package com.memo.config;
 
 import java.security.Principal;
 import java.util.Map;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.event.EventListener;
@@ -71,9 +73,17 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                                 .build()
                                 .getQueryParams()
                                 .getFirst("playerId");
-                        if (playerId == null || playerId.isBlank()) {
+                        if (playerId == null) {
                             return null;
                         }
+                        try {playerId = URLDecoder.decode(playerId, StandardCharsets.UTF_8);} //Added for support of blank spaces, emojis and symbols of various languages in the player names.
+                        catch (IllegalArgumentException e) {
+                            return null;
+                        }
+                        if (playerId.isBlank()) {
+                            return null;
+                        }
+
                         final String cleanId = playerId.trim();
                         return () -> cleanId;
                     }

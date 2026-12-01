@@ -61,12 +61,34 @@ FILE: server/pom.xml
 
 
 ========================================
+FILE: server/src/main/java/com/memo/MemoApplication.java
+========================================
+package com.memo;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+/**
+ * Main Spring Boot entry point and root component-scanning anchor.
+ *
+ */
+@SpringBootApplication
+public class MemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(MemoApplication.class, args);
+    }
+}
+
+
+========================================
 FILE: server/src/main/java/com/memo/config/WebSocketConfig.java
 ========================================
 package com.memo.config;
 
 import java.security.Principal;
 import java.util.Map;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.event.EventListener;
@@ -136,9 +158,17 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                                 .build()
                                 .getQueryParams()
                                 .getFirst("playerId");
-                        if (playerId == null || playerId.isBlank()) {
+                        if (playerId == null) {
                             return null;
                         }
+                        try {playerId = URLDecoder.decode(playerId, StandardCharsets.UTF_8);} //Added for support of blank spaces, emojis and symbols of various languages in the player names.
+                        catch (IllegalArgumentException e) {
+                            return null;
+                        }
+                        if (playerId.isBlank()) {
+                            return null;
+                        }
+
                         final String cleanId = playerId.trim();
                         return () -> cleanId;
                     }
@@ -841,26 +871,6 @@ public class MatchLobbyResponse {
 
     public void setCountdownEndEpochMs(Long countdownEndEpochMs) {
         this.countdownEndEpochMs = countdownEndEpochMs;
-    }
-}
-
-
-========================================
-FILE: server/src/main/java/com/memo/MemoApplication.java
-========================================
-package com.memo;
-
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-
-/**
- * Main Spring Boot entry point and root component-scanning anchor.
- *
- */
-@SpringBootApplication
-public class MemoApplication {
-    public static void main(String[] args) {
-        SpringApplication.run(MemoApplication.class, args);
     }
 }
 
@@ -1850,3 +1860,5 @@ public class LobbyManager {
 
 
 }
+
+
