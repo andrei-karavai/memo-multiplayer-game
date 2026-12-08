@@ -1,122 +1,133 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import type { SubmitEvent } from 'react';
+import {
+  DEFAULT_LANGUAGE,
+  LANGUAGE_STORAGE_KEY,
+  TRANSLATIONS,
+  type Language,
+} from './i18n/translations';
+import './App.css';
+
+export const PLAYER_NAME_STORAGE_KEY = 'memo_player_name';
+
+const SUPPORTED_LANGUAGES: Language[] = ['en', 'be', 'de'];
 
 function App() {
-  const [count, setCount] = useState(0)
+  // 1. Lazy-initialize language from localStorage (fallback to DEFAULT_LANGUAGE)
+  const [language, setLanguage] = useState<Language>(() => {
+    const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (saved && SUPPORTED_LANGUAGES.includes(saved as Language)) {
+      return saved as Language;
+    }
+    return DEFAULT_LANGUAGE;
+  });
+
+  // 2. Lazy-initialize saved UTF-8 playerName from localStorage
+  const [playerName, setPlayerName] = useState<string>(() => {
+    return localStorage.getItem(PLAYER_NAME_STORAGE_KEY) ?? '';
+  });
+
+  // 3. Controlled text input + validation error + sound mute state
+  const [nameInput, setNameInput] = useState<string>(playerName);
+  const [nameError, setNameError] = useState<string>('');
+  const [isMuted, setIsMuted] = useState<boolean>(false);
+
+  // Active dictionary for the currently selected language
+  const t = TRANSLATIONS[language];
+
+  //Update state + localStorage when user clicks EN / BE / DE
+  function handleLanguageChange(newLang: Language): void {
+    setLanguage(newLang);
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, newLang);
+  }
+
+  //Validate UTF-8 name, save to localStorage, and enter lobby view
+  function handleNameSubmit(event: SubmitEvent<HTMLFormElement>): void {
+    event.preventDefault();
+    const trimmed: string = nameInput.trim();
+    if (trimmed.length === 0) {
+      setNameError(t.playerNameErrorEmpty);
+      return;
+    } else {
+      setNameError('');
+      localStorage.setItem(PLAYER_NAME_STORAGE_KEY, trimmed);
+      setPlayerName(trimmed);
+    }
+  }
+
+  //Return to name entry screen while keeping current input pre-filled
+  function handleChangeName(): void {
+    //OMG, hope that is as straightforward as it is written in ToDos:D
+    setNameInput(playerName);
+    setNameError('');
+    setPlayerName('');
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app-shell">
+      <header className="top-bar">
+        <div className="language-switcher" role="group" aria-label={t.languageLabel}>
+          {SUPPORTED_LANGUAGES.map((langCode) => (
+            <button
+              key={langCode}
+              type="button"
+              className={language === langCode ? 'lang-btn active' : 'lang-btn'}
+              onClick={() => handleLanguageChange(langCode)}
+            >
+              {TRANSLATIONS[langCode].languageLabel}
+            </button>
+          ))}
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
+
         <button
           type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          className="icon-btn"
+          onClick={() => setIsMuted((prev) => !prev)}
+          aria-label={isMuted ? t.unmuteToggle : t.muteToggle}
+          title={isMuted ? t.unmuteToggle : t.muteToggle}
         >
-          Count is {count}
+          {isMuted ? '🔇' : '🔊'}
         </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
+      <main className="main-card">
+        {!playerName ? (
+          <section className="entry-section">
+            <h1>{t.appTitle}</h1>
+            <p className="subtitle">{t.subtitle}</p>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+            <form className="name-form" onSubmit={handleNameSubmit}>
+              <label htmlFor="player-name-input">{t.playerNameLabel}</label>
+              <input
+                id="player-name-input"
+                type="text"
+                maxLength={24}
+                value={nameInput}
+                placeholder={t.playerNamePlaceholder}
+                onChange={(e) => setNameInput(e.target.value)}
+              />
+              {nameError && <p className="error-text">{nameError}</p>}
+              <button type="submit" className="primary-btn">
+                {t.continueButton}
+              </button>
+            </form>
+          </section>
+        ) : (
+          <section className="lobby-placeholder">
+            <div className="welcome-row">
+              <h2>
+                {t.welcomeGreeting} <span>{playerName}</span>
+              </h2>
+              <button type="button" className="secondary-btn" onClick={handleChangeName}>
+                {t.changeNameButton}
+              </button>
+            </div>
+            <p className="subtitle">Stage 3 Lobby Browser will mount here next.</p>
+          </section>
+        )}
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
