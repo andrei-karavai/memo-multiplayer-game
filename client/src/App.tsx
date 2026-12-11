@@ -6,6 +6,9 @@ import {
   TRANSLATIONS,
   type Language,
 } from './i18n/translations';
+import { LobbyBrowser } from './components/LobbyBrowser';
+import type { MatchLobbyResponse } from './types/game';
+import { WaitingRoom } from './components/WaitingRoom';
 import './App.css';
 
 export const PLAYER_NAME_STORAGE_KEY = 'memo_player_name';
@@ -31,17 +34,18 @@ function App() {
   const [nameInput, setNameInput] = useState<string>(playerName);
   const [nameError, setNameError] = useState<string>('');
   const [isMuted, setIsMuted] = useState<boolean>(false);
+  const [currentLobby, setCurrentLobby] = useState<MatchLobbyResponse | null>(null);  
 
   // Active dictionary for the currently selected language
   const t = TRANSLATIONS[language];
 
-  //Update state + localStorage when user clicks EN / BE / DE
+  // Update state + localStorage when user clicks EN / BE / DE
   function handleLanguageChange(newLang: Language): void {
     setLanguage(newLang);
     localStorage.setItem(LANGUAGE_STORAGE_KEY, newLang);
   }
 
-  //Validate UTF-8 name, save to localStorage, and enter lobby view
+  // Validate UTF-8 name, save to localStorage, and enter lobby view
   function handleNameSubmit(event: SubmitEvent<HTMLFormElement>): void {
     event.preventDefault();
     const trimmed: string = nameInput.trim();
@@ -55,12 +59,12 @@ function App() {
     }
   }
 
-  //Return to name entry screen while keeping current input pre-filled
+  // Return to name entry screen while keeping current input pre-filled
   function handleChangeName(): void {
-    //OMG, hope that is as straightforward as it is written in ToDos:D
     setNameInput(playerName);
     setNameError('');
     setPlayerName('');
+    setCurrentLobby(null);    
   }
 
   return (
@@ -112,8 +116,8 @@ function App() {
               </button>
             </form>
           </section>
-        ) : (
-          <section className="lobby-placeholder">
+        ) : !currentLobby ? (
+          <section className="lobby-view">
             <div className="welcome-row">
               <h2>
                 {t.welcomeGreeting} <span>{playerName}</span>
@@ -122,7 +126,36 @@ function App() {
                 {t.changeNameButton}
               </button>
             </div>
-            <p className="subtitle">Stage 3 Lobby Browser will mount here next.</p>
+            <LobbyBrowser
+              playerName = {playerName}
+              t={t}
+              onLobbyJoined={(lobby) => setCurrentLobby(lobby)}
+            />
+          </section>
+        ) : !currentLobby.started ? (
+          <WaitingRoom
+            initialLobby={currentLobby}
+            playerName={playerName}
+            t={t}
+            onLeaveRoom={() => setCurrentLobby(null)}
+            onMatchStarted={(startedLobby) => setCurrentLobby(startedLobby)}
+          />
+        ) : (
+          <section className="game-placeholder">
+            <h2>
+              {t.appTitle} — {currentLobby.matchId}
+            </h2>
+            <p className="subtitle">
+              {t.playersCountLabel}: {currentLobby.playerIds.join(', ')} ({currentLobby.totalCards / 2} {t.pairsCountLabel})
+            </p>
+            <p className="subtitle">Stage 4 Live Game Board will mount here next!</p>
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={() => setCurrentLobby(null)}
+            >
+              {t.leaveLobbyButton}
+            </button>
           </section>
         )}
       </main>

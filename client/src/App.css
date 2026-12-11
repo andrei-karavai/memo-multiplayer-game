@@ -159,3 +159,133 @@
   color: var(--accent);
 }
 
+/* --- Stage 3: Lobby Browser --- */
+.lobby-browser {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.lobby-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.lobby-section h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.lobby-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lobby-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.lobby-form select {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.lobby-form select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.lobby-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lobby-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+.lobby-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+
+.lobby-item-info span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* --- Stage 3: Waiting Room --- */
+.waiting-room {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.room-code-badge {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.countdown-banner {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background-color: rgba(56, 189, 248, 0.14);
+  border: 1px solid var(--accent);
+  color: var(--text);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.host-badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: #0f172a;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.waiting-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+
