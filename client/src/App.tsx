@@ -9,6 +9,7 @@ import {
 import { LobbyBrowser } from './components/LobbyBrowser';
 import type { MatchLobbyResponse } from './types/game';
 import { WaitingRoom } from './components/WaitingRoom';
+import { GameBoard } from './components/GameBoard';
 import './App.css';
 
 export const PLAYER_NAME_STORAGE_KEY = 'memo_player_name';
@@ -141,22 +142,15 @@ function App() {
             onMatchStarted={(startedLobby) => setCurrentLobby(startedLobby)}
           />
         ) : (
-          <section className="game-placeholder">
-            <h2>
-              {t.appTitle} — {currentLobby.matchId}
-            </h2>
-            <p className="subtitle">
-              {t.playersCountLabel}: {currentLobby.playerIds.join(', ')} ({currentLobby.totalCards / 2} {t.pairsCountLabel})
-            </p>
-            <p className="subtitle">Stage 4 Live Game Board will mount here next!</p>
-            <button
-              type="button"
-              className="secondary-btn"
-              onClick={() => setCurrentLobby(null)}
-            >
-              {t.leaveLobbyButton}
-            </button>
-          </section>
+
+            <GameBoard
+                initialLobby={currentLobby}
+                playerName={playerName}
+                t={t}
+                isMuted={isMuted}
+                onLeaveMatch={() => setCurrentLobby(null)}
+            />
+
         )}
       </main>
     </div>

@@ -288,4 +288,183 @@
   margin-top: 8px;
 }
 
+/* --- Stage 4: Live Game Board & Spotlight Popover --- */
+.main-card:has(.game-board) {
+  max-width: 760px;
+}
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.game-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.turn-banner {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.turn-banner.my-turn {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #0f172a;
+}
+
+.game-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pairs-badge {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.scoreboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.score-pill {
+  flex: 1 1 110px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.score-pill.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.score-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-notice {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: rgba(248, 113, 113, 0.15);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.spotlight-popover {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  border-radius: 14px;
+  background-color: rgba(56, 189, 248, 0.12);
+  border: 1px solid var(--accent);
+}
+
+.spotlight-card {
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+  background-color: var(--card-bg);
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols, 6), minmax(0, 1fr));
+  gap: 8px;
+}
+
+.memory-card {
+  aspect-ratio: 1 / 1;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text-muted);
+  font-size: clamp(1.2rem, 3.8vw, 1.9rem);
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.25s ease;
+}
+
+.memory-card:not(:disabled):hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.memory-card:disabled {
+  cursor: default;
+}
+
+.memory-card.flipped {
+  background-color: #f8fafc;
+  border-color: var(--accent);
+  color: #0f172a;
+}
+
+.memory-card.matched {
+  opacity: 0.18;
+  border-style: dashed;
+}
+
+.game-over-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  border-radius: 14px;
+  background-color: var(--bg);
+  border: 1px solid var(--accent);
+  text-align: center;
+}
+
+.game-over-card h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.winner-text {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
 

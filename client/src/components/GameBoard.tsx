@@ -228,5 +228,148 @@ useEffect(() => {
   };
 }, [initialLobby.matchId, playerName]);
 
-return <div>Board ready</div>;
+const isMyTurn: boolean = activePlayerId === playerName;
+const remainingPairs: number = cards.filter((card) => !card.isMatched).length / 2;
+const gridColumns: number = initialLobby.totalCards > 36 ? 8 : 6;
+
+function handleCardClick(card: CardSlot): void {
+    if (!isMyTurn ||
+        isBoardLocked ||
+        isGameOver ||
+        card.isFlipped ||
+        card.isMatched) {
+
+        return;
+    }
+
+    const client = stompClientRef.current;
+
+    if (!client || !client.connected) {
+
+        return;
+    }
+
+    const payload: CardFlipRequest = { cardIndex: card.index };
+
+    client.publish(
+        {
+            destination: `/app/match/${initialLobby.matchId}/flip`,
+            body: JSON.stringify(payload),
+        }
+    )
+
+}
+
+    function handleToggleFullscreen(): void {
+        if (!document.fullscreenElement) {
+            void document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+            void document.exitFullscreen().catch(() => {});
+        }
+    }
+
+    const scoreEntries = Object.entries(scores);
+    const highestScore = scoreEntries.reduce((max, [, score]) => Math.max(max, score), 0);
+    const winners = scoreEntries
+        .filter(([, score]) => score === highestScore)
+        .map(([id]) => id);
+
+    return (
+        <section className="game-board">
+            <div className="game-header">
+                <div className={isMyTurn ? 'turn-banner my-turn' : 'turn-banner'}>
+                    {isGameOver
+                        ? t.gameOverTitle
+                        : isMyTurn
+                            ? t.turnBannerYourTurn
+                            : `${t.turnBannerOpponentTurn} ${activePlayerId}`}
+                </div>
+
+                <div className="game-header-actions">
+          <span className="pairs-badge">
+            {t.cardsRemainingLabel}: <strong>{remainingPairs}</strong>
+          </span>
+                    <button
+                        type="button"
+                        className="secondary-btn"
+                        onClick={handleToggleFullscreen}
+                    >
+                        {t.fullscreenToggle}
+                    </button>
+                    <button
+                        type="button"
+                        className="secondary-btn"
+                        onClick={onLeaveMatch}
+                    >
+                        {t.leaveLobbyButton}
+                    </button>
+                </div>
+            </div>
+
+            <div className="scoreboard">
+                {scoreEntries.map(([id, score]) => (
+                    <div
+                        key={id}
+                        className={id === activePlayerId && !isGameOver ? 'score-pill active' : 'score-pill'}
+                    >
+                        <span className="score-name">{id}</span>
+                        <strong className="score-value">{score}</strong>
+                    </div>
+                ))}
+            </div>
+
+            {statusNotice && <p className="status-notice">{statusNotice}</p>}
+
+            {spotlightCards.length > 0 && !isGameOver && (
+                <div className="spotlight-popover" aria-live="polite">
+                    {spotlightCards.map((slot) => (
+                        <div key={slot.index} className="spotlight-card">
+                            <span className="spotlight-emoji">{getCardEmoji(slot.value)}</span>
+                        </div>
+                    ))}
+                </div>
+            )}
+
+            {isGameOver ? (
+                <div className="game-over-card">
+                    <h3>{t.gameOverTitle}</h3>
+                    <p className="winner-text">
+                        {t.winnerBanner} <strong>{winners.join(', ')}</strong>
+                    </p>
+                    <button
+                        type="button"
+                        className="primary-btn"
+                        onClick={onLeaveMatch}
+                    >
+                        {t.playAgainButton}
+                    </button>
+                </div>
+            ) : (
+                <div
+                    className="card-grid"
+                    style={{ '--grid-cols': gridColumns } as CSSProperties}
+                >
+                    {cards.map((card) => (
+                        <button
+                            key={card.index}
+                            type="button"
+                            className={
+                                card.isMatched
+                                    ? 'memory-card matched'
+                                    : card.isFlipped
+                                        ? 'memory-card flipped'
+                                        : 'memory-card'
+                            }
+                            disabled={!isMyTurn || isBoardLocked || card.isFlipped || card.isMatched}
+                            onClick={() => handleCardClick(card)}
+                            aria-label={`Card ${card.index + 1}`}
+                        >
+                            {card.isFlipped ? getCardEmoji(card.value) : '?'}
+                        </button>
+                    ))}
+                </div>
+            )}
+        </section>
+    );
+
 }
