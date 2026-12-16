@@ -1,110 +1,3 @@
-=== client/.idea/misc.xml ===
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="temurin-21" project-jdk-type="JavaSDK">
-    <output url="file://$PROJECT_DIR$/out" />
-  </component>
-</project>
-
-=== client/.idea/modules.xml ===
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="ProjectModuleManager">
-    <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/client.iml" filepath="$PROJECT_DIR$/.idea/client.iml" />
-    </modules>
-  </component>
-</project>
-
-=== client/.idea/vcs.xml ===
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="VcsDirectoryMappings">
-    <mapping directory="$PROJECT_DIR$/.." vcs="Git" />
-  </component>
-</project>
-
-=== client/.idea/workspace.xml ===
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="ChangeListManager">
-    <list default="true" id="3738b772-f762-40f2-b422-fab54b2ce26f" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/vite.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/vite.config.ts" afterDir="false" />
-    </list>
-    <option name="SHOW_DIALOG" value="false" />
-    <option name="HIGHLIGHT_CONFLICTS" value="true" />
-    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
-    <option name="LAST_RESOLUTION" value="IGNORE" />
-  </component>
-  <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
-  </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 8,
-  "fromUser": false
-}]]></component>
-  <component name="ProjectId" id="3MykIxEvYpZzrlt8Bu8E5XhOm7t" />
-  <component name="ProjectViewState">
-    <option name="hideEmptyMiddlePackages" value="true" />
-    <option name="showLibraryContents" value="true" />
-  </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "kotlin-language-version-configured": "true",
-    "nodejs_package_manager_path": "npm",
-    "ts.external.directory.path": "C:\\dev\\projects\\memo-multiplayer-game\\client\\node_modules\\@typescript\\typescript-win32-x64\\lib"
-  }
-}]]></component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
-      </set>
-    </attachedChunks>
-  </component>
-  <component name="TaskManager">
-    <task active="true" id="Default" summary="Default task">
-      <changelist id="3738b772-f762-40f2-b422-fab54b2ce26f" name="Changes" comment="" />
-      <created>1796330120298</created>
-      <option name="number" value="Default" />
-      <option name="presentableId" value="Default" />
-      <updated>1796330120298</updated>
-    </task>
-    <servers />
-  </component>
-  <component name="TypeScriptGeneratedFilesManager">
-    <option name="version" value="3" />
-  </component>
-</project>
-
-=== client/dist/assets/index-D64VDMd1.css ===
-:root{--text:#6b6375;--text-h:#08060d;--bg:#fff;--border:#e5e4e7;--code-bg:#f4f3ec;--accent:#aa3bff;--accent-bg:#aa3bff1a;--accent-border:#aa3bff80;--social-bg:#f4f3ec80;--shadow:#0000001a 0 10px 15px -3px, #0000000d 0 4px 6px -2px;--sans:system-ui, "Segoe UI", Roboto, sans-serif;--heading:system-ui, "Segoe UI", Roboto, sans-serif;--mono:ui-monospace, Consolas, monospace;font:18px/145% var(--sans);letter-spacing:.18px;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light dark;color:var(--text);background:var(--bg);font-synthesis:none;text-rendering:optimizelegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}@media (prefers-color-scheme:dark){:root{--lightningcss-light: ;--lightningcss-dark:initial}}@media (width<=1024px){:root{font-size:16px}}@media (prefers-color-scheme:dark){:root{--text:#9ca3af;--text-h:#f3f4f6;--bg:#16171d;--border:#2e303a;--code-bg:#1f2028;--accent:#c084fc;--accent-bg:#c084fc26;--accent-border:#c084fc80;--social-bg:#2f303a80;--shadow:#0006 0 10px 15px -3px, #00000040 0 4px 6px -2px}#social .button-icon{filter:invert()brightness(2)}}#root{text-align:center;border-inline:1px solid var(--border);box-sizing:border-box;flex-direction:column;width:1126px;max-width:100%;min-height:100svh;margin:0 auto;display:flex}body{margin:0}h1,h2{font-family:var(--heading);color:var(--text-h);font-weight:500}h1{letter-spacing:-1.68px;margin:32px 0;font-size:56px}@media (width<=1024px){h1{margin:20px 0;font-size:36px}}h2{letter-spacing:-.24px;margin:0 0 8px;font-size:24px;line-height:118%}@media (width<=1024px){h2{font-size:20px}}p{margin:0}code,.counter{font-family:var(--mono);color:var(--text-h);border-radius:4px;display:inline-flex}code{background:var(--code-bg);padding:4px 8px;font-size:15px;line-height:135%}.counter{color:var(--accent);background:var(--accent-bg);border:2px solid #0000;border-radius:5px;margin-bottom:24px;padding:5px 10px;font-size:16px;transition:border-color .3s}.counter:hover{border-color:var(--accent-border)}.counter:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.hero{position:relative}.hero .base,.hero .framework,.hero .vite{margin:0 auto;inset-inline:0}.hero .base{z-index:0;width:170px;position:relative}.hero .framework,.hero .vite{position:absolute}.hero .framework{z-index:1;height:28px;top:34px;transform:perspective(2000px)rotate(300deg)rotateX(44deg)rotateY(39deg)scale(1.4)}.hero .vite{z-index:0;width:auto;height:26px;top:107px;transform:perspective(2000px)rotate(300deg)rotateX(40deg)rotateY(39deg)scale(.8)}#center{flex-direction:column;flex-grow:1;place-content:center;place-items:center;gap:25px;display:flex}@media (width<=1024px){#center{gap:18px;padding:32px 20px 24px}}#next-steps{border-top:1px solid var(--border);text-align:left;display:flex}#next-steps>div{flex:1 1 0;padding:32px}@media (width<=1024px){#next-steps>div{padding:24px 20px}}#next-steps .icon{width:22px;height:22px;margin-bottom:16px}@media (width<=1024px){#next-steps{text-align:center;flex-direction:column}}#docs{border-right:1px solid var(--border)}@media (width<=1024px){#docs{border-right:none;border-bottom:1px solid var(--border)}}#next-steps ul{gap:8px;margin:32px 0 0;padding:0;list-style:none;display:flex}#next-steps ul .logo{height:18px}#next-steps ul a{color:var(--text-h);background:var(--social-bg);border-radius:6px;align-items:center;gap:8px;padding:6px 12px;font-size:16px;text-decoration:none;transition:box-shadow .3s;display:flex}#next-steps ul a:hover{box-shadow:var(--shadow)}#next-steps ul a .button-icon{width:18px;height:18px}@media (width<=1024px){#next-steps ul{flex-wrap:wrap;justify-content:center;margin-top:20px}#next-steps ul li{flex:calc(50% - 8px)}#next-steps ul a{box-sizing:border-box;justify-content:center;width:100%}}#spacer{border-top:1px solid var(--border);height:88px}@media (width<=1024px){#spacer{height:48px}}.ticks{width:100%;position:relative}.ticks:before,.ticks:after{content:"";border:5px solid #0000;position:absolute;top:-4.5px}.ticks:before{border-left-color:var(--border);left:0}.ticks:after{border-right-color:var(--border);right:0}
-
-
-=== client/dist/index.html ===
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>client</title>
-    <script type="module" crossorigin src="/assets/index-BIHadxxZ.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-D64VDMd1.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
-
-
 === client/index.html ===
 <!doctype html>
 <html lang="en">
@@ -119,7 +12,6 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
 
 === client/package.json ===
 {
@@ -148,7 +40,6 @@
     "vite": "^8.4.0"
   }
 }
-
 
 === client/src/api/lobbyApi.ts ===
 import type { CreateMatchRequest, MatchLobbyResponse } from '../types/game';
@@ -218,7 +109,6 @@ export async function startMatch(matchId: string, requesterId: string): Promise<
   });
   return await parseResponse<MatchLobbyResponse>(response);
 }
-
 
 === client/src/App.css ===
 .app-shell {
@@ -513,7 +403,6 @@ export async function startMatch(matchId: string, requesterId: string): Promise<
 
 
 
-
 === client/src/App.tsx ===
 import { useState } from 'react';
 import type { SubmitEvent } from 'react';
@@ -682,7 +571,325 @@ function App() {
 
 export default App;
 
+=== client/src/audio/soundEffects.ts ===
+let audioCtx: AudioContext | null = null;
 
+function getAudioContext(): AudioContext | null {
+    if (typeof window === 'undefined' || !window.AudioContext) {
+        return null;
+    }
+
+    if (audioCtx === null) {
+        audioCtx = new window.AudioContext();
+    }
+    if (audioCtx.state === 'suspended') {
+        void audioCtx.resume();
+    }
+    return audioCtx;
+
+}
+
+function playTone(
+  frequency: number,
+  durationSec: number,
+  type: OscillatorType = 'sine',
+  delaySec: number = 0
+): void {
+  const ctx = getAudioContext();
+  if (!ctx) {
+    return;
+  }
+
+  const startTime = ctx.currentTime + delaySec;
+  const endTime = startTime + durationSec;
+
+  const oscillator = ctx.createOscillator();
+  const gainNode = ctx.createGain();
+
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(frequency, startTime);
+
+  gainNode.gain.setValueAtTime(0.15, startTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.001, endTime);
+
+  oscillator.connect(gainNode);
+  gainNode.connect(ctx.destination);
+  oscillator.start(startTime);
+  oscillator.stop(endTime);
+  
+}
+
+export function playFlipSound(isMuted: boolean): void {
+  if (isMuted) {
+    return;
+  }
+  playTone(520, 0.08, 'sine', 0);
+}
+
+export function playMatchSound(isMuted: boolean): void {
+    if (isMuted) {return;}
+
+    playTone(523.25, 0.14, 'sine', 0);
+    playTone(783.99, 0.22, 'sine', 0.11);
+}
+
+export function playMismatchSound(isMuted: boolean): void {
+    if (isMuted) {return;}
+
+    playTone(329.63, 0.16, 'triangle', 0); 
+    playTone(220.00, 0.24, 'triangle', 0.13);
+}
+
+export function playYourTurnSound(isMuted: boolean): void {
+    if (isMuted) {return;}
+
+    playTone(880.00, 0.18, 'sine', 0);    
+}
+
+export function playVictorySound(isMuted: boolean): void {
+    if (isMuted) {return;}
+
+    playTone(523.25, 0.14, 'triangle', 0);
+    playTone(659.25, 0.14, 'triangle', 0.12);
+    playTone(783.99, 0.14, 'triangle', 0.24);
+    playTone(1046.50, 0.35, 'triangle', 0.36);
+
+}
+
+//ToDo: In Stage 5 add not-a-winner sound
+=== client/src/components/GameBoard.tsx ===
+import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
+import { Client } from '@stomp/stompjs';
+import type { TranslationDictionary } from '../i18n/translations';
+import type { CardFlipRequest, GameRoundUpdate, MatchLobbyResponse } from '../types/game';
+import { playFlipSound, playMatchSound, playMismatchSound, playVictorySound, playYourTurnSound } from '../audio/soundEffects';
+
+
+interface GameBoardProps {
+    initialLobby: MatchLobbyResponse;
+    playerName: string;
+    t: TranslationDictionary;
+    isMuted: boolean;
+    onLeaveMatch: () => void;
+}
+
+interface CardSlot {
+    index: number;
+    value: string | null;
+    isFlipped: boolean;
+    isMatched: boolean;
+}
+
+const CARD_EMOJIS: Record<string, string> = {
+    CARD_1: '🐶',
+    CARD_2: '🐱',
+    CARD_3: '🔥',    
+    CARD_4: '🐳',
+    CARD_5: '🐼',
+    CARD_6: '🦁',
+    CARD_7: '🐸',
+    CARD_8: '🐒',
+    CARD_9: '🦄',
+    CARD_10: '🐌',
+    CARD_11: '🐘',
+    CARD_12: '♥️',
+    CARD_13: '🦋',
+    CARD_14: '🍎',
+    CARD_15: '🍉',
+    CARD_16: '🍕',
+    CARD_17: '⚽',
+    CARD_18: '🚀',
+    CARD_19: '🎸',
+    CARD_20: '🌟',
+    CARD_21: '🌜',
+    CARD_22: '💎',
+    CARD_23: '🏰',
+    CARD_24: '🌈',
+}
+
+function getCardEmoji (value: string | null): string {
+    return value ? (CARD_EMOJIS[value] ?? value) : '🖼️';
+}
+
+export function GameBoard({ initialLobby, playerName, t, isMuted, onLeaveMatch }: GameBoardProps) {
+
+    const [cards, setCards] = useState<CardSlot[]> (() =>
+        Array.from({ length: initialLobby.totalCards }, (_, index) => ({
+            index,
+            value: null,
+            isFlipped: false,
+            isMatched: false,
+        }))
+    );
+
+    const [activePlayerId, setActivePlayerId] = useState<string> (
+        initialLobby.playerIds[0] ?? ''
+    );
+
+    const [scores, setScores] = useState<Record<string, number>>(() => {
+        const initialScores: Record<string, number> = {};
+            for (const id of initialLobby.playerIds) {
+            initialScores[id] = 0;
+        }
+        return initialScores;
+    });
+    
+    const [isBoardLocked, setIsBoardLocked] = useState<boolean>(false);
+    const [spotlightCards, setSpotlightCards] = useState<CardSlot[]>([]);
+    const [statusNotice, setStatusNotice] = useState<string>('');
+    const [isGameOver, setIsGameOver] = useState<boolean>(false);
+
+    const stompClientRef = useRef<Client | null>(null);
+    const isMutedRef = useRef<boolean>(isMuted); isMutedRef.current = isMuted;
+    const tRef = useRef<TranslationDictionary>(t); tRef.current = t;
+    const firstFlippedRef = useRef<CardSlot | null>(null);
+    const actionTimerRef = useRef<number | null>(null);
+
+
+useEffect(() => {
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const brokerUrl = `${protocol}//${window.location.host}/ws?playerId=${encodeURIComponent(playerName)}`;
+
+  const client = new Client({
+    brokerURL: brokerUrl,
+    onConnect: () => {
+      client.subscribe(`/topic/match/${initialLobby.matchId}`, (message) => {
+        const update = JSON.parse(message.body) as GameRoundUpdate;
+
+        // CASE 1: Server 45-second turn timer ran out
+        if (update.playerID === 'TIMEOUT') {
+          setCards((prev) =>
+            prev.map((c) => (c.isMatched ? c : { ...c, value: null, isFlipped: false }))
+          );
+          firstFlippedRef.current = null;
+          setSpotlightCards([]);
+          setIsBoardLocked(false);
+          setStatusNotice(tRef.current.timeoutNotice);
+          if (update.nextPlayerID) {
+            setActivePlayerId(update.nextPlayerID);
+            if (update.nextPlayerID === playerName) {
+              playYourTurnSound(isMutedRef.current);
+            }
+          }
+          return;
+        }
+
+        // CASE 2: A player disconnected and forfeited after 60 seconds
+        if (update.cardValue === 'DISCONNECTED') {
+          setScores(update.scores);
+          setStatusNotice(tRef.current.disconnectWarning);
+          if (update.nextPlayerID) {
+            setActivePlayerId(update.nextPlayerID);
+          }
+          if (update.gameOver) {
+            setIsGameOver(true);
+            playVictorySound(isMutedRef.current);
+          }
+          return;
+        }
+
+        // CASE 3: First card of a turn flipped
+        if (!update.secondCard) {
+          const flippedSlot: CardSlot = {
+            index: update.cardIndex,
+            value: update.cardValue,
+            isFlipped: true,
+            isMatched: false,
+          };
+          firstFlippedRef.current = flippedSlot;
+          setStatusNotice('');
+          setCards((prev) =>
+            prev.map((c) => (c.index === update.cardIndex ? flippedSlot : c))
+          );
+          setSpotlightCards([flippedSlot]);
+          playFlipSound(isMutedRef.current);
+          return;
+        }
+
+        // CASE 4: Second card of a turn flipped (either a MATCH or a MISMATCH)
+        const firstSlot = firstFlippedRef.current;
+        const secondSlot: CardSlot = {
+          index: update.cardIndex,
+          value: update.cardValue,
+          isFlipped: true,
+          isMatched: false,
+        };
+
+        setCards((prev) =>
+          prev.map((c) => (c.index === update.cardIndex ? secondSlot : c))
+        );
+        setSpotlightCards(firstSlot ? [firstSlot, secondSlot] : [secondSlot]);
+
+        if (update.match) {
+          // 4A: MATCH! Update scores, celebrate for 700ms, then mark both cards removed
+          setScores(update.scores);
+          setIsBoardLocked(true);
+          if (update.gameOver) {
+            playVictorySound(isMutedRef.current);
+          } else {
+            playMatchSound(isMutedRef.current);
+          }
+
+          actionTimerRef.current = window.setTimeout(() => {
+            setCards((prev) =>
+              prev.map((c) =>
+                c.index === firstSlot?.index || c.index === update.cardIndex
+                  ? { ...c, isFlipped: false, isMatched: true }
+                  : c
+              )
+            );
+            setSpotlightCards([]);
+            firstFlippedRef.current = null;
+            setIsBoardLocked(false);
+            if (update.gameOver) {
+              setIsGameOver(true);
+            }
+          }, 700);
+        } else {
+          // 4B: MISMATCH! Lock board for 1500ms so everyone sees both cards, then flip back & pass turn
+          playMismatchSound(isMutedRef.current);
+          setStatusNotice(tRef.current.mismatchNotice);
+          setIsBoardLocked(true);
+
+          actionTimerRef.current = window.setTimeout(() => {
+            setCards((prev) =>
+              prev.map((c) =>
+                c.index === firstSlot?.index || c.index === update.cardIndex
+                  ? { ...c, value: null, isFlipped: false }
+                  : c
+              )
+            );
+            setSpotlightCards([]);
+            firstFlippedRef.current = null;
+            setIsBoardLocked(false);
+            if (update.nextPlayerID) {
+              setActivePlayerId(update.nextPlayerID);
+              if (update.nextPlayerID === playerName) {
+                playYourTurnSound(isMutedRef.current);
+              }
+            }
+          }, 1500);
+        }
+      });
+    },
+  });
+
+  stompClientRef.current = client;
+  client.activate();
+
+  // Cleanup function: runs automatically if the user leaves the match
+  return () => {
+    if (actionTimerRef.current !== null) {
+      window.clearTimeout(actionTimerRef.current);
+    }
+    stompClientRef.current = null;
+    void client.deactivate();
+  };
+}, [initialLobby.matchId, playerName]);
+
+return <div>Board ready</div>;
+}
 === client/src/components/LobbyBrowser.tsx ===
 import { useEffect, useState } from 'react';
 import type { SubmitEvent } from 'react';
@@ -829,7 +1036,6 @@ export function LobbyBrowser({ playerName, t, onLobbyJoined }: LobbyBrowserProps
     </div>
   );
 }
-
 
 === client/src/components/WaitingRoom.tsx ===
 import { useEffect, useState } from 'react';
@@ -997,7 +1203,6 @@ export function WaitingRoom({
     </div>
   );
 }
-
 
 === client/src/i18n/translations.ts ===
 export type Language = 'en' | 'be' | 'de';
@@ -1200,7 +1405,6 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
 };
 export const DEFAULT_LANGUAGE: Language = 'en';
 export const LANGUAGE_STORAGE_KEY = 'memo_language'; 
-
 === client/src/index.css ===
 :root {
   --bg: #0f172a;
@@ -1230,7 +1434,6 @@ html, body, #root {
 
 }
 
-
 === client/src/main.tsx ===
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -1242,7 +1445,6 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
-
 
 === client/src/types/game.ts ===
 export interface CreateMatchRequest {
@@ -1272,7 +1474,6 @@ export interface GameRoundUpdate {
   scores: Record<string, number>;
   gameOver: boolean;
 }
-
 === client/vite.config.ts ===
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
@@ -1288,210 +1489,6 @@ export default defineConfig({
     },
   },
 })
-
-
-=== server/.idea/compiler.xml ===
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="CompilerConfiguration">
-    <annotationProcessing>
-      <profile name="Maven default annotation processors profile" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <module name="server" />
-      </profile>
-    </annotationProcessing>
-  </component>
-  <component name="JavacSettings">
-    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
-      <module name="server" options="-parameters" />
-    </option>
-  </component>
-</project>
-
-=== server/.idea/encodings.xml ===
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="Encoding">
-    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
-    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
-  </component>
-</project>
-
-=== server/.idea/inspectionProfiles/Project_Default.xml ===
-<component name="InspectionProjectProfileManager">
-  <profile version="1.0">
-    <option name="myName" value="Project Default" />
-    <inspection_tool class="HttpUrlsUsage" enabled="true" level="WEAK WARNING" enabled_by_default="true">
-      <option name="ignoredUrls">
-        <list>
-          <option value="http://0.0.0.0" />
-          <option value="http://127.0.0.1" />
-          <option value="http://activemq.apache.org/schema/" />
-          <option value="http://apache.org" />
-          <option value="http://cxf.apache.org/schemas/" />
-          <option value="http://java.sun.com/" />
-          <option value="http://javafx.com/fxml" />
-          <option value="http://javafx.com/javafx/" />
-          <option value="http://json-schema.org/draft" />
-          <option value="http://localhost" />
-          <option value="http://maven.apache.org/POM/" />
-          <option value="http://maven.apache.org/xsd/" />
-          <option value="http://primefaces.org/ui" />
-          <option value="http://schema.cloudfoundry.org/spring/" />
-          <option value="http://schemas.xmlsoap.org/" />
-          <option value="http://tiles.apache.org/" />
-          <option value="http://www.ibm.com/webservices/xsd" />
-          <option value="http://www.jboss.com/xml/ns/" />
-          <option value="http://www.jboss.org/j2ee/schema/" />
-          <option value="http://www.springframework.org/schema/" />
-          <option value="http://www.springframework.org/security/tags" />
-          <option value="http://www.springframework.org/tags" />
-          <option value="http://www.thymeleaf.org" />
-          <option value="http://www.w3.org/" />
-          <option value="http://xmlns.jcp.org/" />
-        </list>
-      </option>
-    </inspection_tool>
-  </profile>
-</component>
-
-=== server/.idea/jarRepositories.xml ===
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="RemoteRepositoriesConfiguration">
-    <remote-repository>
-      <option name="id" value="central" />
-      <option name="name" value="Central Repository" />
-      <option name="url" value="https://repo.maven.apache.org/maven2" />
-    </remote-repository>
-    <remote-repository>
-      <option name="id" value="central" />
-      <option name="name" value="Maven Central repository" />
-      <option name="url" value="https://repo1.maven.org/maven2" />
-    </remote-repository>
-    <remote-repository>
-      <option name="id" value="jboss.community" />
-      <option name="name" value="JBoss Community repository" />
-      <option name="url" value="https://repository.jboss.org/nexus/content/repositories/public/" />
-    </remote-repository>
-  </component>
-</project>
-
-=== server/.idea/misc.xml ===
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="ExternalStorageConfigurationManager" enabled="true" />
-  <component name="MavenProjectsManager">
-    <option name="originalFiles">
-      <list>
-        <option value="$PROJECT_DIR$/pom.xml" />
-      </list>
-    </option>
-  </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_21" default="true" project-jdk-name="temurin-21" project-jdk-type="JavaSDK">
-    <output url="file://$PROJECT_DIR$/out" />
-  </component>
-</project>
-
-=== server/.idea/vcs.xml ===
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="VcsDirectoryMappings">
-    <mapping directory="$PROJECT_DIR$/.." vcs="Git" />
-  </component>
-</project>
-
-=== server/.idea/workspace.xml ===
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="AutoImportSettings">
-    <option name="autoReloadType" value="SELECTIVE" />
-  </component>
-  <component name="ChangeListManager">
-    <list default="true" id="339cb99c-8f33-47db-bb21-f24127e11d52" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/../client/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/App.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../client/src/App.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../client/src/App.tsx" afterDir="false" />
-    </list>
-    <option name="SHOW_DIALOG" value="false" />
-    <option name="HIGHLIGHT_CONFLICTS" value="true" />
-    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
-    <option name="LAST_RESOLUTION" value="IGNORE" />
-  </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="Class" />
-      </list>
-    </option>
-  </component>
-  <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
-  </component>
-  <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 7,
-  &quot;fromUser&quot;: false
-}</component>
-  <component name="ProjectId" id="3Kt3OhaMdgCsORqVmq4A6bzxlgi" />
-  <component name="ProjectLevelVcsManager">
-    <ConfirmationsSetting value="1" id="Add" />
-  </component>
-  <component name="ProjectViewState">
-    <option name="hideEmptyMiddlePackages" value="true" />
-    <option name="showLibraryContents" value="true" />
-  </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Maven.server [org.springframework.boot:spring-boot-maven-plugin:3.3.4:run].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.server [package].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Spring Boot.MemoApplication.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/dev/projects/memo-multiplayer-game/server&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.general&quot;
-  }
-}</component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
-      </set>
-    </attachedChunks>
-  </component>
-  <component name="TaskManager">
-    <task active="true" id="Default" summary="Default task">
-      <changelist id="339cb99c-8f33-47db-bb21-f24127e11d52" name="Changes" comment="" />
-      <created>1792363006980</created>
-      <option name="number" value="Default" />
-      <option name="presentableId" value="Default" />
-      <updated>1792363006980</updated>
-    </task>
-    <servers />
-  </component>
-  <component name="TypeScriptGeneratedFilesManager">
-    <option name="version" value="3" />
-  </component>
-  <component name="UnknownFeatures">
-    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-core" />
-    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-websocket" />
-    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-messaging" />
-    <option featureType="dependencySupport" implementationName="java:org.springframework.boot:spring-boot" />
-    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-webmvc" />
-  </component>
-  <component name="XSLT-Support.FileAssociations.UIState">
-    <expand />
-    <select />
-  </component>
-</project>
 
 === server/pom.xml ===
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1551,7 +1548,6 @@ export default defineConfig({
         </plugins>
     </build>
 </project>
-
 
 === server/src/main/java/com/memo/config/WebSocketConfig.java ===
 package com.memo.config;
@@ -1675,7 +1671,6 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
 
 }
-
 
 === server/src/main/java/com/memo/controller/GameMatchController.java ===
 package com.memo.controller;
@@ -1814,7 +1809,6 @@ public class GameMatchController {
 
 }
 
-
 === server/src/main/java/com/memo/controller/LobbyController.java ===
 package com.memo.controller;
 
@@ -1945,7 +1939,6 @@ public class LobbyController {
 
 }
 
-
 === server/src/main/java/com/memo/dto/CardFlipRequest.java ===
 package com.memo.dto;
 
@@ -1982,7 +1975,6 @@ public class CardFlipRequest {
         this.cardIndex = cardIndex;
     }
 }
-
 
 === server/src/main/java/com/memo/dto/CreateMatchRequest.java ===
 package com.memo.dto;
@@ -2056,7 +2048,6 @@ public class CreateMatchRequest {
     }
 
 }
-
 
 === server/src/main/java/com/memo/dto/GameRoundUpdate.java ===
 package com.memo.dto;
@@ -2215,7 +2206,6 @@ public class GameRoundUpdate {
     }
 }
 
-
 === server/src/main/java/com/memo/dto/MatchLobbyResponse.java ===
 package com.memo.dto;
 
@@ -2333,7 +2323,6 @@ public class MatchLobbyResponse {
     }
 }
 
-
 === server/src/main/java/com/memo/MemoApplication.java ===
 package com.memo;
 
@@ -2350,7 +2339,6 @@ public class MemoApplication {
         SpringApplication.run(MemoApplication.class, args);
     }
 }
-
 
 === server/src/main/java/com/memo/model/GameMatch.java ===
 package com.memo.model;
@@ -2749,7 +2737,6 @@ public class GameMatch {
 
 }
 
-
 === server/src/main/java/com/memo/model/LobbyRoom.java ===
 package com.memo.model;
 
@@ -2938,7 +2925,6 @@ public class LobbyRoom {
     }
 
 }
-
 
 === server/src/main/java/com/memo/service/LobbyManager.java ===
 package com.memo.service;
@@ -3331,5 +3317,4 @@ public class LobbyManager {
 
 
 }
-
 
