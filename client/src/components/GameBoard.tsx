@@ -3,7 +3,14 @@ import type { CSSProperties } from 'react';
 import { Client } from '@stomp/stompjs';
 import type { TranslationDictionary } from '../i18n/translations';
 import type { CardFlipRequest, GameRoundUpdate, MatchLobbyResponse } from '../types/game';
-import { playFlipSound, playMatchSound, playMismatchSound, playVictorySound, playYourTurnSound } from '../audio/soundEffects';
+import {
+    playFlipSound,
+    playGameOverOtherWinnerSound,
+    playMatchSound,
+    playMismatchSound,
+    playVictorySound,
+    playYourTurnSound
+} from '../audio/soundEffects';
 
 
 interface GameBoardProps {
@@ -52,6 +59,26 @@ function getCardEmoji (value: string | null): string {
     return value ? (CARD_EMOJIS[value] ?? value) : '🖼️';
 }
 
+function playEndGameSound(
+    scores: Record<string, number>,
+    playerName: string,
+    isMuted: boolean
+): void {
+    const entries = Object.entries(scores);
+    if (entries.length === 0) {
+        return;
+    }
+    const highestScore = entries.reduce((max, [, score]) => Math.max(max, score), 0);
+    const isWinner = (scores[playerName] ?? 0) === highestScore;
+    if (isWinner) {
+        playVictorySound(isMuted);
+    } else {
+        playGameOverOtherWinnerSound(isMuted);
+    }
+}
+
+const TURN_DURATION_SEC = 45;
+
 export function GameBoard({ initialLobby, playerName, t, isMuted, onLeaveMatch }: GameBoardProps) {
 
     const [cards, setCards] = useState<CardSlot[]> (() =>
@@ -79,6 +106,11 @@ export function GameBoard({ initialLobby, playerName, t, isMuted, onLeaveMatch }
     const [spotlightCards, setSpotlightCards] = useState<CardSlot[]>([]);
     const [statusNotice, setStatusNotice] = useState<string>('');
     const [isGameOver, setIsGameOver] = useState<boolean>(false);
+    const [turnDeadlineMs, setTurnDeadlineMs] = useState<number>(
+        () => Date.now() + TURN_DURATION_SEC * 1000
+    );
+    const [secondsRemaining, setSecondsRemaining] = useState<number>(TURN_DURATION_SEC);
+
 
     const stompClientRef = useRef<Client | null>(null);
     const isMutedRef = useRef<boolean>(isMuted); isMutedRef.current = isMuted;
@@ -106,7 +138,8 @@ useEffect(() => {
           setSpotlightCards([]);
           setIsBoardLocked(false);
           setStatusNotice(tRef.current.timeoutNotice);
-          if (update.nextPlayerID) {
+          setTurnDeadlineMs(Date.now() + TURN_DURATION_SEC * 1000);
+            if (update.nextPlayerID) {
             setActivePlayerId(update.nextPlayerID);
             if (update.nextPlayerID === playerName) {
               playYourTurnSound(isMutedRef.current);
@@ -121,10 +154,12 @@ useEffect(() => {
           setStatusNotice(tRef.current.disconnectWarning);
           if (update.nextPlayerID) {
             setActivePlayerId(update.nextPlayerID);
+            setTurnDeadlineMs(Date.now() + TURN_DURATION_SEC * 1000);
           }
           if (update.gameOver) {
             setIsGameOver(true);
-            playVictorySound(isMutedRef.current);
+            playEndGameSound(update.scores, playerName, isMutedRef.current);
+
           }
           return;
         }
@@ -166,9 +201,10 @@ useEffect(() => {
           setScores(update.scores);
           setIsBoardLocked(true);
           if (update.gameOver) {
-            playVictorySound(isMutedRef.current);
+              playEndGameSound(update.scores, playerName, isMutedRef.current);
           } else {
             playMatchSound(isMutedRef.current);
+            setTurnDeadlineMs(Date.now() + TURN_DURATION_SEC * 1000);
           }
 
           actionTimerRef.current = window.setTimeout(() => {
@@ -205,6 +241,7 @@ useEffect(() => {
             setIsBoardLocked(false);
             if (update.nextPlayerID) {
               setActivePlayerId(update.nextPlayerID);
+              setTurnDeadlineMs(Date.now() + TURN_DURATION_SEC * 1000);
               if (update.nextPlayerID === playerName) {
                 playYourTurnSound(isMutedRef.current);
               }
@@ -227,6 +264,21 @@ useEffect(() => {
     void client.deactivate();
   };
 }, [initialLobby.matchId, playerName]);
+
+    useEffect(() => {
+        if (isGameOver) {
+            return;
+        }
+        const updateRemaining = () => {
+            const left = Math.max(0, Math.ceil((turnDeadlineMs - Date.now()) / 1000));
+            setSecondsRemaining(left);
+        };
+        updateRemaining();
+        const timerId = window.setInterval(updateRemaining, 250);
+        return () => {
+            window.clearInterval(timerId);
+        };
+    }, [turnDeadlineMs, isGameOver]);
 
 const isMyTurn: boolean = activePlayerId === playerName;
 const remainingPairs: number = cards.filter((card) => !card.isMatched).length / 2;
@@ -259,15 +311,6 @@ function handleCardClick(card: CardSlot): void {
     )
 
 }
-
-    function handleToggleFullscreen(): void {
-        if (!document.fullscreenElement) {
-            void document.documentElement.requestFullscreen().catch(() => {});
-        } else {
-            void document.exitFullscreen().catch(() => {});
-        }
-    }
-
     const scoreEntries = Object.entries(scores);
     const highestScore = scoreEntries.reduce((max, [, score]) => Math.max(max, score), 0);
     const winners = scoreEntries
@@ -292,19 +335,28 @@ function handleCardClick(card: CardSlot): void {
                     <button
                         type="button"
                         className="secondary-btn"
-                        onClick={handleToggleFullscreen}
-                    >
-                        {t.fullscreenToggle}
-                    </button>
-                    <button
-                        type="button"
-                        className="secondary-btn"
                         onClick={onLeaveMatch}
                     >
                         {t.leaveLobbyButton}
                     </button>
                 </div>
             </div>
+
+            {!isGameOver && (
+                <div
+                    className="turn-timer-track"
+                    role="progressbar"
+                    aria-valuemin={0}
+                    aria-valuemax={TURN_DURATION_SEC}
+                    aria-valuenow={secondsRemaining}
+                >
+                    <div
+                        className={secondsRemaining <= 10 ? 'turn-timer-fill urgent' : 'turn-timer-fill'}
+                        style={{ width: `${(secondsRemaining / TURN_DURATION_SEC) * 100}%` }}
+                    />
+                </div>
+            )}
+
 
             <div className="scoreboard">
                 {scoreEntries.map(([id, score]) => (
@@ -320,13 +372,17 @@ function handleCardClick(card: CardSlot): void {
 
             {statusNotice && <p className="status-notice">{statusNotice}</p>}
 
-            {spotlightCards.length > 0 && !isGameOver && (
+            {!isGameOver && (
                 <div className="spotlight-popover" aria-live="polite">
-                    {spotlightCards.map((slot) => (
-                        <div key={slot.index} className="spotlight-card">
-                            <span className="spotlight-emoji">{getCardEmoji(slot.value)}</span>
-                        </div>
-                    ))}
+                    {spotlightCards.length === 0 ? (
+                        <span className="spotlight-placeholder">🃏</span>
+                    ) : (
+                        spotlightCards.map((slot) => (
+                            <div key={slot.index} className="spotlight-card">
+                                <span className="spotlight-emoji">{getCardEmoji(slot.value)}</span>
+                            </div>
+                        ))
+                    )}
                 </div>
             )}
 

@@ -17,6 +17,13 @@
   gap: 8px;
 }
 
+.top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .language-switcher {
   display: flex;
   flex-wrap: wrap;
@@ -337,6 +344,25 @@
   font-size: 0.85rem;
 }
 
+.turn-timer-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.turn-timer-fill {
+  height: 100%;
+  background-color: var(--accent);
+  transition: width 0.25s linear, background-color 0.25s ease;
+}
+
+.turn-timer-fill.urgent {
+  background-color: var(--danger);
+}
+
 .scoreboard {
   display: flex;
   flex-wrap: wrap;
@@ -380,6 +406,7 @@
 }
 
 .spotlight-popover {
+  min-height: 90px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -388,6 +415,12 @@
   border-radius: 14px;
   background-color: rgba(56, 189, 248, 0.12);
   border: 1px solid var(--accent);
+}
+
+.spotlight-placeholder {
+  font-size: 1.8rem;
+  opacity: 0.35;
+  user-select: none;
 }
 
 .spotlight-card {
@@ -434,6 +467,15 @@
   cursor: default;
 }
 
+.memory-card:focus {
+  outline: none;
+}
+
+.memory-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .memory-card.flipped {
   background-color: #f8fafc;
   border-color: var(--accent);
@@ -465,6 +507,22 @@
 .winner-text {
   margin: 0;
   font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .main-card:has(.game-board) {
+    padding: 14px 12px;
+  }
+
+  .card-grid {
+    gap: 5px;
+  }
+
+  .memory-card {
+    min-height: 0;
+    border-radius: 8px;
+    font-size: clamp(1rem, 3.8vw, 1.5rem);
+  }
 }
 
 

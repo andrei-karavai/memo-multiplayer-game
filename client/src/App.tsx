@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { SubmitEvent } from 'react';
 import {
   DEFAULT_LANGUAGE,
@@ -35,7 +35,30 @@ function App() {
   const [nameInput, setNameInput] = useState<string>(playerName);
   const [nameError, setNameError] = useState<string>('');
   const [isMuted, setIsMuted] = useState<boolean>(false);
-  const [currentLobby, setCurrentLobby] = useState<MatchLobbyResponse | null>(null);  
+  const [currentLobby, setCurrentLobby] = useState<MatchLobbyResponse | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(
+      () => Boolean(document.fullscreenElement)
+  );
+
+  useEffect(() => {
+    function handleFullscreenChange(): void {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    }
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, []);
+
+  function handleToggleFullscreen(): void {
+    if (!document.fullscreenElement) {
+      void document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      void document.exitFullscreen().catch(() => {});
+    }
+  }
+
+
 
   // Active dictionary for the currently selected language
   const t = TRANSLATIONS[language];
@@ -68,6 +91,23 @@ function App() {
     setCurrentLobby(null);    
   }
 
+
+  function handleLobbyJoined(lobby: MatchLobbyResponse): void {
+    if (lobby.playerIds.length > 0) {
+      const assignedName = lobby.playerIds[lobby.playerIds.length - 1];
+      setPlayerName(assignedName);
+    }
+    setCurrentLobby(lobby);
+  }
+
+  function handleReturnToLobbyBrowser(): void {
+    const savedName = localStorage.getItem(PLAYER_NAME_STORAGE_KEY)?.trim();
+    if (savedName) {
+      setPlayerName(savedName);
+    }
+    setCurrentLobby(null);
+  }
+
   return (
     <div className="app-shell">
       <header className="top-bar">
@@ -84,15 +124,41 @@ function App() {
           ))}
         </div>
 
-        <button
-          type="button"
-          className="icon-btn"
-          onClick={() => setIsMuted((prev) => !prev)}
-          aria-label={isMuted ? t.unmuteToggle : t.muteToggle}
-          title={isMuted ? t.unmuteToggle : t.muteToggle}
-        >
-          {isMuted ? '🔇' : '🔊'}
-        </button>
+        <div className="top-bar-actions">
+          <button
+              type="button"
+              className="icon-btn"
+              onClick={handleToggleFullscreen}
+              aria-label={t.fullscreenToggle}
+              title={t.fullscreenToggle}
+          >
+            {isFullscreen ? (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="4 14 10 14 10 20" />
+                  <polyline points="20 10 14 10 14 4" />
+                  <line x1="14" y1="10" x2="21" y2="3" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+            ) : (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+            )}
+          </button>
+
+          <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setIsMuted((prev) => !prev)}
+              aria-label={isMuted ? t.unmuteToggle : t.muteToggle}
+              title={isMuted ? t.unmuteToggle : t.muteToggle}
+          >
+            {isMuted ? '🔇' : '🔊'}
+          </button>
+        </div>
       </header>
 
       <main className="main-card">
@@ -130,7 +196,7 @@ function App() {
             <LobbyBrowser
               playerName = {playerName}
               t={t}
-              onLobbyJoined={(lobby) => setCurrentLobby(lobby)}
+              onLobbyJoined={handleLobbyJoined}
             />
           </section>
         ) : !currentLobby.started ? (
@@ -138,7 +204,7 @@ function App() {
             initialLobby={currentLobby}
             playerName={playerName}
             t={t}
-            onLeaveRoom={() => setCurrentLobby(null)}
+            onLeaveRoom={handleReturnToLobbyBrowser}
             onMatchStarted={(startedLobby) => setCurrentLobby(startedLobby)}
           />
         ) : (
@@ -148,7 +214,7 @@ function App() {
                 playerName={playerName}
                 t={t}
                 isMuted={isMuted}
-                onLeaveMatch={() => setCurrentLobby(null)}
+                onLeaveMatch={handleReturnToLobbyBrowser}
             />
 
         )}

@@ -82,4 +82,11 @@ export function playVictorySound(isMuted: boolean): void {
 
 }
 
-//ToDo: In Stage 5 add not-a-winner sound
+export function playGameOverOtherWinnerSound(isMuted: boolean): void {
+    if (isMuted) {return;}
+
+    playTone(392.00, 0.16, 'triangle', 0);
+    playTone(329.63, 0.16, 'triangle', 0.14);
+    playTone(261.63, 0.32, 'triangle', 0.28);
+
+}

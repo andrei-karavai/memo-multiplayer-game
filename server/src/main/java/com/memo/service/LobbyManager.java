@@ -116,17 +116,35 @@ public class LobbyManager {
     public MatchLobbyResponse joinLobby(String matchId, String playerId) {
 
         LobbyRoom room = waitingRooms.get(matchId);
-        if(room == null) {throw new IllegalArgumentException("Lobby not found.");}
+        if (room == null) {
+            throw new IllegalArgumentException("Lobby not found.");
+        }
+        if (playerId == null || playerId.isBlank()) {
+            throw new IllegalArgumentException("Player name cannot be empty.");
+        }
 
-        boolean joined = room.addPlayer(playerId != null ? playerId.trim() : null);
-        if(!joined) {throw new IllegalStateException("Unable to join lobby.");}
+        MatchLobbyResponse response;
+        synchronized (room) {
+            String baseName = playerId.trim();
+            String uniqueName = baseName;
+            List<String> existingPlayers = room.getPlayerIds();
+            int suffix = 2;
+            while (existingPlayers.contains(uniqueName)) {
+                uniqueName = baseName + "_0" + suffix;
+                suffix++;
+            }
 
-        MatchLobbyResponse response = room.toResponse();
+            boolean joined = room.addPlayer(uniqueName);
+            if (!joined) {
+                throw new IllegalStateException("Unable to join lobby.");
+            }
+            response = room.toResponse();
+        }
 
         broadcastLobbyUpdate(matchId, response);
-
         return response;
     }
+
 
     /**
      * Removes a player from a waiting room before the match starts.
