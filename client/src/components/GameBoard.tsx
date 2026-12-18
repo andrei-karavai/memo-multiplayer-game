@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import { Client } from '@stomp/stompjs';
 import type { TranslationDictionary } from '../i18n/translations';
 import type { CardFlipRequest, GameRoundUpdate, MatchLobbyResponse } from '../types/game';
+import { forfeitMatch } from '../api/lobbyApi';
 import {
     playFlipSound,
     playGameOverOtherWinnerSound,
@@ -311,6 +312,18 @@ function handleCardClick(card: CardSlot): void {
     )
 
 }
+
+async function handleLeaveClick(): Promise<void> {
+    if (!isGameOver) {
+        try {
+            await forfeitMatch(initialLobby.matchId, playerName);
+        } catch {
+            // Ignore if match already ended or disconnected
+        }
+    }
+    onLeaveMatch();
+}
+
     const scoreEntries = Object.entries(scores);
     const highestScore = scoreEntries.reduce((max, [, score]) => Math.max(max, score), 0);
     const winners = scoreEntries
@@ -335,7 +348,7 @@ function handleCardClick(card: CardSlot): void {
                     <button
                         type="button"
                         className="secondary-btn"
-                        onClick={onLeaveMatch}
+                        onClick={() => void handleLeaveClick()}
                     >
                         {t.leaveLobbyButton}
                     </button>

@@ -5,6 +5,7 @@ import java.util.Map;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.event.EventListener;
 import org.springframework.context.annotation.Lazy;
@@ -40,6 +41,9 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     private final LobbyManager lobbyManager;
 
+    @Value("${memo.ws.allowed-origins:*}")
+    private String[] allowedOriginPatterns;
+
     /**
      * Injects {@link LobbyManager} to notify lobby and match timers on player connect/disconnect events.
      *
@@ -61,7 +65,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        // TODO (Module 5): Restrict allowed origin patterns to the exact production frontend domain.
+
         registry.addEndpoint("/ws")
                 .setHandshakeHandler(new DefaultHandshakeHandler() {
                     @Override
@@ -88,7 +92,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                         return () -> cleanId;
                     }
                 })
-                .setAllowedOriginPatterns("*");
+                .setAllowedOriginPatterns(allowedOriginPatterns);
     }
 
     /**

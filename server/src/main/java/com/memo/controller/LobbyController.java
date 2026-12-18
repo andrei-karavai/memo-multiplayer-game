@@ -99,6 +99,21 @@ public class LobbyController {
         return lobbyManager.startMatchByHost(matchId, requesterId);
     }
 
+
+    /**
+     * Immediately forfeits a player who intentionally leaves an active match,
+     * bypassing the 60-second WebSocket disconnection grace period.
+     *
+     * @param matchId  Unique 6-character room code parsed from the URL path.
+     * @param playerId Identifier of the player intentionally leaving the match.
+     * @return HTTP 204 No Content once the forfeit is processed.
+     */
+    @PostMapping("/{matchId}/forfeit")
+    public ResponseEntity<Void> forfeitMatch(@PathVariable String matchId, @RequestParam String playerId) {
+        lobbyManager.forfeitMatchNow(matchId, playerId);
+        return ResponseEntity.noContent().build();
+    }
+
     /**
      * Translates invalid input or missing-lobby exceptions into HTTP 400 Bad Request JSON error responses.
      *

@@ -65,3 +65,14 @@ export async function startMatch(matchId: string, requesterId: string): Promise<
   });
   return await parseResponse<MatchLobbyResponse>(response);
 }
+
+// 6. POST /api/lobbies/{matchId}/forfeit?playerId=...
+export async function forfeitMatch(matchId: string, playerId: string): Promise<void> {
+  const url = `${LOBBIES_BASE_URL}/${encodeURIComponent(matchId)}/forfeit?playerId=${encodeURIComponent(playerId)}`;
+  const response = await fetch(url, {
+    method: 'POST',
+  });
+  if (!response.ok) {
+    throw new Error(`HTTP error ${response.status}`);
+  }
+}

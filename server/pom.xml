@@ -46,6 +46,7 @@
     </dependencies>
 
     <build>
+        <finalName>memo-server</finalName>
         <plugins>
             <!-- Spring Boot Maven Plugin: Packages application into an executable fat-JAR file -->
             <plugin>

@@ -458,11 +458,6 @@
   transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.25s ease;
 }
 
-.memory-card:not(:disabled):hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
 .memory-card:disabled {
   cursor: default;
 }
@@ -524,5 +519,18 @@
     font-size: clamp(1rem, 3.8vw, 1.5rem);
   }
 }
+
+@media (hover: hover) {
+  .memory-card:not(:disabled):hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+}
+
+.memory-card:not(:disabled):active {
+  border-color: var(--accent);
+  transform: scale(0.96);
+}
+
 
 

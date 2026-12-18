@@ -318,6 +318,27 @@ public class LobbyManager {
 
 
     /**
+     * Immediately forfeits a player who intentionally leaves an active match
+     * (e.g., by clicking "Leave Room"), bypassing the 60-second reconnection grace period.
+     *
+     * @param matchId  Unique identifier of the active match.
+     * @param playerId Identifier of the player intentionally leaving the match.
+     * @throws IllegalArgumentException if no active match exists with {@code matchId} or {@code playerId} is blank.
+     */
+    public void forfeitMatchNow(String matchId, String playerId) {
+     if (matchId == null || matchId.isBlank() || playerId == null || playerId.isBlank()){
+         throw new IllegalArgumentException("Match ID and player ID are required");
+     }
+     String cleanPlayerId = playerId.trim();
+     ScheduledFuture<?> pending = disconnectTimers.remove(cleanPlayerId);
+     if (pending != null) {
+         pending.cancel(false);
+     }
+     forfeitDisconnectedPlayer(matchId.trim(), cleanPlayerId);
+    }
+
+
+    /**
      * Permanently removes a disconnected player from an active match after the 60-second grace period expires.
      * Terminates the match if fewer than two players remain, and broadcasts a forfeit {@link GameRoundUpdate}.
      *
